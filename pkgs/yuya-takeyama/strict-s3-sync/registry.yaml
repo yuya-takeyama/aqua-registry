@@ -1,0 +1,25 @@
+packages:
+  - type: github_release
+    repo_owner: yuya-takeyama
+    repo_name: strict-s3-sync
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.0.11")
+        no_asset: true
+      - version_constraint: "true"
+        asset: strict-s3-sync_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        complete_windows_ext: false
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: github_release
+          asset: strict-s3-sync_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            format: zip
